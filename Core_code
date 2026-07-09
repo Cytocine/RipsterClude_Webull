@@ -1,0 +1,29 @@
+// RIPSTER CLOUDS//
+
+// EMA Calculations
+EMA5 = ind.ema(close, 5)
+EMA12 = ind.ema(close, 13)
+
+EMA8 = ind.ema(close, 8)
+EMA9= ind.ema(close, 9)
+
+EMA34 = ind.ema (close, 34)
+EMA50 = ind.ema(close, 50)
+
+// Top Charts
+topcloud1 = plt(data = EMA5, name = "EMA5", color = color.aqua)
+topcloud2 = plt(data = EMA12, name = "EMA12", color = color.aqua)
+plt.fill_between(topcloud1, topcloud2, color=iff(EMA5>EMA12, color.green, color.red), opacity = 40)
+
+
+
+// Bottom Charts
+bottomcloud1 = plt(data = EMA34, name = "EMA34", color = color.white,opacity = 100)
+bottomcloud2 = plt(data = EMA50, name = "EMA50", color = color.white,opacity = 100)
+plt.fill_between(bottomcloud1, bottomcloud2, color =iff(EMA34>EMA50, color.green, color.red), opacity = 40)
+
+// midCharts
+midcloud1 = plt(data = EMA8, name = "EMA8", color = color.gray,opacity = 10)
+midcloud2 = plt(data = EMA9, name = "EMA9", color = color.gray,opacity = 10)
+plt.fill_between(midcloud1,  midcloud2, color=iff(EMA8>EMA9, color.lime, color.red), opacity = 30)
+
